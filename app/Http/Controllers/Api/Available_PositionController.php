@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api;
 use App\Models\Available_Position;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Http\Request;
@@ -30,7 +30,7 @@ class Available_PositionController
             'description' => 'nullable|string',
             'submission_start_date' => 'required|date',
             'submission_end_date' => 'required|date|after_or_equal:submission_start_date',
-            'company_id' => 'required|exists:companies,id',
+            'company_id' => 'required|exists:company,id',
         ]);
 
         if ($validator->fails()) {
@@ -54,7 +54,7 @@ class Available_PositionController
             'description' => 'nullable|string',
             'submission_start_date' => 'sometimes|required|date',
             'submission_end_date' => 'sometimes|required|date|after_or_equal:submission_start_date',
-            'company_id' => 'sometimes|required|exists:companies,id',
+            'company_id' => 'sometimes|required|exists:company      ,id',
         ]);
 
         if ($validator->fails()) {
